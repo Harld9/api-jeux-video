@@ -1,0 +1,21 @@
+meta {
+  name: Supprimer une deuxième fois le même jeu
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

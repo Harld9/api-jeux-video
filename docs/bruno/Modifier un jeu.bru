@@ -1,0 +1,31 @@
+meta {
+  name: Modifier un jeu
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Elden Ring",
+    "editor": "Bandai Namco",
+    "releaseYear": 2022,
+    "genre": "Action-RPG",
+    "rating": 9.8
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

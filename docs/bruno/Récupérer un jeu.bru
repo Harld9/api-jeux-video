@@ -1,0 +1,21 @@
+meta {
+  name: Récupérer un jeu
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/games/{{gameId}}
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 200
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

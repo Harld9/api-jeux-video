@@ -1,0 +1,21 @@
+meta {
+  name: Consulter un identifiant inexistant
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/games/9999
+  body: none
+  auth: inherit
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

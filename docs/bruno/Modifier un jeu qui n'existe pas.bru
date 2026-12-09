@@ -1,0 +1,31 @@
+meta {
+  name: Modifier un jeu qui n'existe pas
+  type: http
+  seq: 13
+}
+
+put {
+  url: {{baseUrl}}/api/games/9999
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Elden Ring",
+    "editor": "Bandai Namco",
+    "releaseYear": 2022,
+    "genre": "Action-RPG",
+    "rating": 9.5
+  }
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}
