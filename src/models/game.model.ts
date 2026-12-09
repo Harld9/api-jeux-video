@@ -6,11 +6,11 @@ export class Game {
     genre: string;
     rating: number;
 
-    constructor(id: number, title: string, editor: string, release_year: number, genre: string, rating: number) {
+    constructor(id: number, title: string, editor: string, releaseYear: number, genre: string, rating: number) {
         this.id = id
         this.title = title
         this.editor = editor
-        this.releaseYear = release_year
+        this.releaseYear = releaseYear
         this.genre = genre
         this.rating = rating
     }
