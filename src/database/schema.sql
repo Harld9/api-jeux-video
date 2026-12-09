@@ -3,7 +3,10 @@ CREATE TABLE
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         editor TEXT NOT NULL,
-        release_year INTEGER NOT NULL,
+        release_year INTEGER NOT NULL (
+            rating >= 1950
+            AND rating <= 2100
+        ),
         genre TEXT NOT NULL,
         rating REAL NOT NULL CHECK (
             rating >= 0
@@ -47,4 +50,64 @@ VALUES
         2015,
         'RPG',
         9.3
+    );
+
+INSERT INTO
+    games (title, editor, release_year, genre, rating)
+VALUES
+    (
+        'Red Dead Redemption 2',
+        'Rockstar Games',
+        2018,
+        'Action-aventure',
+        9.7
+    );
+
+INSERT INTO
+    games (title, editor, release_year, genre, rating)
+VALUES
+    (
+        'Hollow Knight',
+        'Team Cherry',
+        2017,
+        'Metroidvania',
+        9.4
+    );
+
+INSERT INTO
+    games (title, editor, release_year, genre, rating)
+VALUES
+    (
+        'Baldur''s Gate 3',
+        'Larian Studios',
+        2023,
+        'RPG',
+        9.6
+    );
+
+INSERT INTO
+    games (title, editor, release_year, genre, rating)
+VALUES
+    ('Portal 2', 'Valve', 2011, 'Puzzle', 9.5);
+
+INSERT INTO
+    games (title, editor, release_year, genre, rating)
+VALUES
+    (
+        'Stardew Valley',
+        'ConcernedApe',
+        2016,
+        'Simulation',
+        9.1
+    );
+
+INSERT INTO
+    games (title, editor, release_year, genre, rating)
+VALUES
+    (
+        'Elden Ring',
+        'Bandai Namco',
+        2022,
+        'Action-RPG',
+        9.6
     );
