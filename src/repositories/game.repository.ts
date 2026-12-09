@@ -1,0 +1,34 @@
+import { db } from '../database/database.js';
+import { Game, CreateGameInput } from '../models/game.model.js';
+
+//récupère la lsite de tous les jeux
+export function getAllGames(): Game[] {
+    return db.prepare('SELECT * FROM games').all() as Game[];
+}
+
+//récupère les infos d'un jeu en fonction de son id
+export function getGameById(id: number): Game | undefined {
+    return db.prepare('SELECT * FROM games WHERE id = @id').get({ id }) as Game | undefined;
+}
+
+//insère un jeu en db et stock dans la constante info le renvoi de sqlite 
+//on utilise lastInsertRowid qu'on a stocké dans la constante info car il porte l'id du dernier élement créé
+export function addGame(input: CreateGameInput): Game | undefined {
+    const info = db.prepare('INSERT INTO games (title, editor, release_year, genre, rating) VALUES (@title, @editor, @release_year, @genre, @rating)').run(input);
+    return getGameById(Number(info.lastInsertRowid))
+}
+
+//modifie un jeu en db et on utilise ... pour décomposer input et tout envoyer dans run() en même temps
+export function modifyGame(id: number, input: CreateGameInput): Game | undefined {
+    db.prepare('UPDATE games SET title = @title, editor = @editor, release_year = @release_year, genre = @genre, rating = @rating WHERE id = @id; ').run({ id, ...input });
+    return getGameById(id)
+}
+
+//supprime un jeu en db et on utilise les données renvoyées par sqlite qu'on stocke dans la constante info
+//dont changes (=nombre de lignes effacées par SQLite) donc si > 0 ça veut dire que quelque chose à été supprimé
+export function deleteGame(id: number): boolean {
+    const info = db.prepare('DELETE FROM games WHERE id = @id;').run({ id });
+    return info.changes > 0;
+}
+
+
