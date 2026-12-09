@@ -1,14 +1,34 @@
 import { db } from '../database/database.js';
 import { Game, CreateGameInput } from '../models/game.model.js';
 
-//récupère la lsite de tous les jeux
-export function getAllGames(): Game[] {
-    return db.prepare('SELECT id, title, editor, release_year AS releaseYear, genre, rating FROM games').all() as Game[];
+//forme d'une ligne de la table games telle que sqlite la renvoie (avec release_year)
+interface GameRow {
+    id: number;
+    title: string;
+    editor: string;
+    release_year: number;
+    genre: string;
+    rating: number;
 }
 
-//récupère les infos d'un jeu en fonction de son id
+//transforme une ligne sql en vrai objet Game grâce au constructeur, c'est ici que release_year devient releaseYear
+function rowToGame(row: GameRow): Game {
+    return new Game(row.id, row.title, row.editor, row.release_year, row.genre, row.rating);
+}
+
+//récupère la liste de tous les jeux et transforme chaque ligne en Game
+export function getAllGames(): Game[] {
+    const rows = db.prepare('SELECT * FROM games').all() as GameRow[];
+    return rows.map(rowToGame);
+}
+
+//récupère les infos d'un jeu en fonction de son id, renvoie undefined si aucune ligne n'est trouvée
 export function getGameById(id: number): Game | undefined {
-    return db.prepare('SELECT id, title, editor, release_year AS releaseYear, genre, rating FROM games WHERE id = @id').get({ id }) as Game | undefined;
+    const row = db.prepare('SELECT * FROM games WHERE id = @id').get({ id }) as GameRow | undefined;
+    if (!row) {
+        return undefined;
+    }
+    return rowToGame(row);
 }
 
 //insère un jeu en db et stock dans la constante info le renvoi de sqlite 
