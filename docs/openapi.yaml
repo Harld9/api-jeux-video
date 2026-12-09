@@ -93,17 +93,16 @@ paths:
         '204':
           description: Jeu supprimé.
         '400':
-          description: La recherche du jeu a échouée (les données/indentifiant que vous avez entrées ne sont pas valides)
+          description: La suppression du jeu a échouée (les données/indentifiant que vous avez entrées ne sont pas valides)
         '404':
-          description: La recherche du jeu a échouée (aucun jeu ne possède cet identifiant).
+          description: La suppression du jeu a échouée (aucun jeu ne possède cet identifiant).
         '500':
-          description: La recherche du jeu a échouée (le serveur a rencontré un problème). 
+          description: La suppression du jeu a échouée (le serveur a rencontré un problème). 
 
 components:
   schemas:
     Game:
       type: object
-      # TODO : définir les propriétés du jeu, y compris son identifiant.
       properties:
         id:
           type: integer
@@ -119,7 +118,6 @@ components:
           type: number
     CreateGameInput:
       type: object
-      # TODO : définir les champs attendus et indiquer lesquels sont obligatoires.
       properties:
         title:
           type: string
