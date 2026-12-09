@@ -3,9 +3,9 @@ CREATE TABLE
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         title TEXT NOT NULL,
         editor TEXT NOT NULL,
-        release_year INTEGER NOT NULL (
-            rating >= 1950
-            AND rating <= 2100
+        release_year INTEGER NOT NULL CHECK (
+            release_year >= 1950
+            AND release_year <= 2100
         ),
         genre TEXT NOT NULL,
         rating REAL NOT NULL CHECK (
