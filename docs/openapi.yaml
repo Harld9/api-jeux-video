@@ -1,0 +1,139 @@
+openapi: 3.0.3
+
+info:
+  title: API Jeux Vidéo
+  version: 1.0.0
+  description: API de gestion d'une collection de jeux vidéo.
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /api/games:
+    get:
+      summary: Récupérer tous les jeux
+      responses:
+        '200':
+          description: Liste des jeux récupérée avec succès.
+          content: 
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Game'
+        '500': 
+          description: La récupération de la liste des jeux a échouée.
+
+    post:
+      summary: Ajouter un jeu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGameInput'
+      responses:
+        '201':
+          description: Jeu créé.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          description: La création du jeu a échouée (les données que vous avez entrées ne sont pas valides).
+        '500':
+          description: La création du jeu a échouée (le serveur a rencontré un problème). 
+
+  /api/games/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Récupérer un jeu
+      responses:
+        '200':
+          description: Jeu trouvé.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          description: La recherche du jeu a échouée (les données/indentifiant que vous avez entrées ne sont pas valides)
+        '404':
+          description: La recherche du jeu a échouée (aucun jeu ne possède cet identifiant).
+        '500':
+          description: La recherche du jeu a échouée (le serveur a rencontré un problème). 
+    put:
+      summary: Modifier un jeu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateGameInput'
+      responses:
+        '200':
+          description: Jeu modifié.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Game'
+        '400':
+          description: La modification du jeu a échouée (les données/indentifiant que vous avez entrées ne sont pas valides).
+        '404':
+          description: La modification du jeu a échouée (aucun jeu ne possède cet identifiant).
+        '500':
+          description: La modification du jeu a échouée (le serveur a rencontré un problème). 
+    delete:
+      summary: Supprimer un jeu
+      responses:
+        '204':
+          description: Jeu supprimé.
+        '400':
+          description: La recherche du jeu a échouée (les données/indentifiant que vous avez entrées ne sont pas valides)
+        '404':
+          description: La recherche du jeu a échouée (aucun jeu ne possède cet identifiant).
+        '500':
+          description: La recherche du jeu a échouée (le serveur a rencontré un problème). 
+
+components:
+  schemas:
+    Game:
+      type: object
+      # TODO : définir les propriétés du jeu, y compris son identifiant.
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        editor:
+          type: string
+        release_year:
+          type: integer
+        genre:
+          type: string
+        rating:
+          type: number
+    CreateGameInput:
+      type: object
+      # TODO : définir les champs attendus et indiquer lesquels sont obligatoires.
+      properties:
+        title:
+          type: string
+        editor:
+          type: string
+        release_year:
+          type: integer
+        genre:
+          type: string
+        rating:
+          type: number
+      required:
+        - title
+        - editor
+        - release_year
+        - genre
+        - rating
