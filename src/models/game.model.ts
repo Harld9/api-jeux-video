@@ -2,7 +2,7 @@ export class Game {
     id: number;
     title: string;
     editor: string;
-    release_year: number;
+    releaseYear: number;
     genre: string;
     rating: number;
 
@@ -10,7 +10,7 @@ export class Game {
         this.id = id
         this.title = title
         this.editor = editor
-        this.release_year = release_year
+        this.releaseYear = release_year
         this.genre = genre
         this.rating = rating
     }
@@ -21,7 +21,7 @@ export class Game {
 export interface CreateGameInput {
     title: string;
     editor: string;
-    release_year: number;
+    releaseYear: number;
     genre: string;
     rating: number
 }

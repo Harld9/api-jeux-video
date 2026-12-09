@@ -110,7 +110,7 @@ components:
           type: string
         editor:
           type: string
-        release_year:
+        releaseYear:
           type: integer
         genre:
           type: string
@@ -123,7 +123,7 @@ components:
           type: string
         editor:
           type: string
-        release_year:
+        releaseYear:
           type: integer
         genre:
           type: string
@@ -132,6 +132,6 @@ components:
       required:
         - title
         - editor
-        - release_year
+        - releaseYear
         - genre
         - rating

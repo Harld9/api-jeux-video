@@ -14,13 +14,13 @@ export function getGameById(id: number): Game | undefined {
 //insère un jeu en db et stock dans la constante info le renvoi de sqlite 
 //on utilise lastInsertRowid qu'on a stocké dans la constante info car il porte l'id du dernier élement créé
 export function addGame(input: CreateGameInput): Game | undefined {
-    const info = db.prepare('INSERT INTO games (title, editor, release_year, genre, rating) VALUES (@title, @editor, @release_year, @genre, @rating)').run(input);
+    const info = db.prepare('INSERT INTO games (title, editor, release_year, genre, rating) VALUES (@title, @editor, @releaseYear, @genre, @rating)').run(input);
     return getGameById(Number(info.lastInsertRowid))
 }
 
 //modifie un jeu en db et on utilise ... pour décomposer input et tout envoyer dans run() en même temps
 export function modifyGame(id: number, input: CreateGameInput): Game | undefined {
-    db.prepare('UPDATE games SET title = @title, editor = @editor, release_year = @release_year, genre = @genre, rating = @rating WHERE id = @id; ').run({ id, ...input });
+    db.prepare('UPDATE games SET title = @title, editor = @editor, release_year = @releaseYear, genre = @genre, rating = @rating WHERE id = @id; ').run({ id, ...input });
     return getGameById(id)
 }
 
