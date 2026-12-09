@@ -3,12 +3,12 @@ import { Game, CreateGameInput } from '../models/game.model.js';
 
 //récupère la lsite de tous les jeux
 export function getAllGames(): Game[] {
-    return db.prepare('SELECT * FROM games').all() as Game[];
+    return db.prepare('SELECT id, title, editor, release_year AS releaseYear, genre, rating FROM games').all() as Game[];
 }
 
 //récupère les infos d'un jeu en fonction de son id
 export function getGameById(id: number): Game | undefined {
-    return db.prepare('SELECT * FROM games WHERE id = @id').get({ id }) as Game | undefined;
+    return db.prepare('SELECT id, title, editor, release_year AS releaseYear, genre, rating FROM games WHERE id = @id').get({ id }) as Game | undefined;
 }
 
 //insère un jeu en db et stock dans la constante info le renvoi de sqlite 
@@ -20,7 +20,7 @@ export function addGame(input: CreateGameInput): Game | undefined {
 
 //modifie un jeu en db et on utilise ... pour décomposer input et tout envoyer dans run() en même temps
 export function modifyGame(id: number, input: CreateGameInput): Game | undefined {
-    db.prepare('UPDATE games SET title = @title, editor = @editor, release_year = @releaseYear, genre = @genre, rating = @rating WHERE id = @id; ').run({ id, ...input });
+    db.prepare('UPDATE games SET title = @title, editor = @editor, release_year = @releaseYear, genre = @genre, rating = @rating WHERE id = @id; ').run({ ...input, id });
     return getGameById(id)
 }
 
